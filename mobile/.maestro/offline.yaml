@@ -1,0 +1,11 @@
+appId: com.sayonaralabs.kinsplit
+---
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Cannot reach the server.*"
+    timeout: 60000
+- assertVisible: "Native Bali test"
+- assertVisible: ".*10,000.*"
+- takeScreenshot: ${SCREENSHOT_DIR}/05-offline

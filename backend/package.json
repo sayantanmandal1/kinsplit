@@ -1,0 +1,30 @@
+{
+  "name": "@kinsplit/backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "start": "node --env-file-if-exists=.env --import tsx src/server.ts",
+    "migrate": "node --env-file-if-exists=.env --import tsx src/migrate.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.3.1",
+    "@fastify/helmet": "13.2.0",
+    "@fastify/rate-limit": "11.2.1",
+    "@kinsplit/shared": "0.1.0",
+    "docx": "9.14.0",
+    "exceljs": "4.4.0",
+    "fastify": "5.12.7",
+    "nodemailer": "10.2.1",
+    "pdfkit": "0.20.2",
+    "pg": "8.23.1",
+    "zod": "4.6.7",
+    "tsx": "4.23.15"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "8.0.2",
+    "@types/pdfkit": "0.17.7",
+    "@types/pg": "8.23.1"
+  }
+}

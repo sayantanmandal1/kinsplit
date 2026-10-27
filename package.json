@@ -1,0 +1,32 @@
+{
+  "name": "kinsplit",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["shared", "backend", "web", "mobile"],
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "assets": "node scripts/assets.mjs",
+    "dev": "npm run dev --workspace web",
+    "dev:api": "npm run dev --workspace backend",
+    "dev:mobile": "npm run start --workspace mobile",
+    "db:migrate": "npm run migrate --workspace backend",
+    "test": "node --env-file-if-exists=backend/.env --import tsx --test shared/test/*.test.ts backend/test/*.test.ts",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p shared && tsc -p backend && tsc -p web && tsc -p mobile && tsc -p tsconfig.tests.json",
+    "build": "npm run build --workspace web"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "@playwright/test": "1.64.1",
+    "sharp": "0.35.5"
+  },
+  "overrides": {
+    "postcss": "8.5.31",
+    "node-forge": "1.4.1",
+    "exceljs": { "uuid": "11.1.1" },
+    "@expo/cli": { "zod": "4.6.7" }
+  }
+}

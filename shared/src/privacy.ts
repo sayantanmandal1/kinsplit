@@ -1,0 +1,3 @@
+export const publisher = "Sayonara Labs";
+export const supportEmail = "msayantan06@gmail.com";
+export const deletionNotice = "Deleting your account permanently removes access, login credentials, contact details, sessions and pending invitations. Trips with only your family are deleted. In shared trips, your name and contact details are removed and your authored descriptions and audit details are redacted; non-identifying allocation amounts and dates remain so other families' balances stay correct. Shared trips you created become permanently read-only. Files others already exported and offline copies on their devices cannot be remotely erased. Operational backup expiry must be configured before public launch.";

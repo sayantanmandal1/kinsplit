@@ -1,0 +1,54 @@
+appId: com.sayonaralabs.kinsplit
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Sign in"
+    timeout: 90000
+- tapOn:
+    id: "email"
+- inputText: "native@example.com"
+- tapOn:
+    id: "password"
+- inputText: "E2E-only-password-for-testing-42"
+- hideKeyboard
+- takeScreenshot: ${SCREENSHOT_DIR}/01-signin
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: ".*Create a new trip"
+    timeout: 45000
+- tapOn: ".*Create a new trip"
+- tapOn:
+    id: "name"
+- inputText: "Native Bali test"
+- tapOn:
+    id: "familySize"
+- eraseText
+- inputText: "4"
+- hideKeyboard
+- tapOn: "Create trip"
+- extendedWaitUntil:
+    visible: "Native Bali test"
+    timeout: 30000
+- takeScreenshot: ${SCREENSHOT_DIR}/02-trip
+- scrollUntilVisible:
+    element:
+      text: ".*Add expense"
+- tapOn: ".*Add expense"
+- tapOn:
+    id: "description"
+- inputText: "Native flights"
+- tapOn:
+    id: "amount-in-inr"
+- inputText: "10000"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      text: "Add expense.*"
+- takeScreenshot: ${SCREENSHOT_DIR}/03-expense
+- tapOn: "Add expense.*"
+- extendedWaitUntil:
+    visible: "Native Bali test"
+    timeout: 30000
+- assertVisible: ".*10,000.*"
+- takeScreenshot: ${SCREENSHOT_DIR}/04-ledger
