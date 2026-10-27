@@ -59,6 +59,7 @@ jobs:
     env:
       CI: "1"
       KINSPLIT_NATIVE_TEST: "true"
+      EXPO_PUBLIC_NATIVE_TEST: "true"
       EXPO_PUBLIC_API_URL: http://10.0.2.2:3101
       EXPO_PUBLIC_WEB_URL: http://10.0.2.2:4173
       EXPO_NO_TELEMETRY: "1"

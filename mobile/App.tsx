@@ -11,7 +11,9 @@ import { deletionNotice, supportEmail } from "@kinsplit/shared/privacy";
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL || "http://10.0.2.2:3001";
 const webUrl = process.env.EXPO_PUBLIC_WEB_URL || "http://localhost:5173";
-if (!__DEV__ && (!apiUrl.startsWith("https://") || !webUrl.startsWith("https://"))) {
+// SECURITY_NOTE: only the explicitly marked CI build may use these exact emulator-only fixture origins.
+const nativeFixture = process.env.EXPO_PUBLIC_NATIVE_TEST === "true" && apiUrl === "http://10.0.2.2:3101" && webUrl === "http://10.0.2.2:4173";
+if (!__DEV__ && !nativeFixture && (!apiUrl.startsWith("https://") || !webUrl.startsWith("https://"))) {
   throw new Error("Release builds require HTTPS API and website URLs.");
 }
 const api = new ApiClient(apiUrl);

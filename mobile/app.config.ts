@@ -1,6 +1,10 @@
 const production = process.env.EAS_BUILD_PROFILE === "production" || process.env.KINSPLIT_PRODUCTION === "true";
 const web = process.env.EXPO_PUBLIC_WEB_URL;
 const api = process.env.EXPO_PUBLIC_API_URL;
+const nativeTest = process.env.EXPO_PUBLIC_NATIVE_TEST === "true";
+if (nativeTest && (production || process.env.KINSPLIT_NATIVE_TEST !== "true" || api !== "http://10.0.2.2:3101" || web !== "http://10.0.2.2:4173")) {
+  throw new Error("Native fixture mode is restricted to emulator test builds.");
+}
 if (production && (![web, api].every(value => value && new URL(value).protocol === "https:" && !new URL(value).username && !new URL(value).password) || process.env.EXPO_PUBLIC_RELEASE_APPROVED !== "true")) {
   throw new Error("Run the release gate and configure HTTPS endpoints before building for Play.");
 }

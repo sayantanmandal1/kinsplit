@@ -142,8 +142,9 @@ connection strings or payment instruments.
    The test-only APK embeds its JavaScript and disables development-server
    loading through `KINSPLIT_NATIVE_TEST=true`. Native journeys do not require
    Metro, including the offline relaunch. It still uses a debug signing key,
-   not the production upload key. Its embedded debug bundle retains development
-   mode for the HTTP emulator fixture; release bundles retain HTTPS enforcement.
+   not the production upload key. Its embedded bundle uses release mode without
+   DevTools. `EXPO_PUBLIC_NATIVE_TEST=true` permits only the exact emulator fixture
+   origins; app configuration rejects that flag for production builds.
    Normal local debug builds are unchanged.
 3. For a `main` or `master` push only, with `PLAY_PUBLISH_ENABLED=true`, build a
    signed AAB and submit it **directly to the production track**, as requested.
