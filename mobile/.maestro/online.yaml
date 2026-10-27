@@ -16,7 +16,7 @@ appId: com.sayonaralabs.kinsplit
     id: "password"
 - inputText: "E2E-only-password-for-testing-42"
 - hideKeyboard
-- takeScreenshot: ${SCREENSHOT_DIR}/01-signin
+- takeScreenshot: 01-signin
 - tapOn: "Sign in"
 - extendedWaitUntil:
     visible: ".*Create a new trip"
@@ -38,7 +38,7 @@ appId: com.sayonaralabs.kinsplit
 - extendedWaitUntil:
     visible: "Native Bali test"
     timeout: 30000
-- takeScreenshot: ${SCREENSHOT_DIR}/02-trip
+- takeScreenshot: 02-trip
 - scrollUntilVisible:
     element:
       text: ".*Add expense"
@@ -57,10 +57,10 @@ appId: com.sayonaralabs.kinsplit
 - scrollUntilVisible:
     element:
       text: "Add expense.*"
-- takeScreenshot: ${SCREENSHOT_DIR}/03-expense
+- takeScreenshot: 03-expense
 - tapOn: "Add expense.*"
 - extendedWaitUntil:
     visible: "Native Bali test"
     timeout: 30000
 - assertVisible: ".*10,000.*"
-- takeScreenshot: ${SCREENSHOT_DIR}/04-ledger
+- takeScreenshot: 04-ledger

@@ -8,4 +8,4 @@ appId: com.sayonaralabs.kinsplit
     timeout: 60000
 - assertVisible: "Native Bali test"
 - assertVisible: ".*10,000.*"
-- takeScreenshot: ${SCREENSHOT_DIR}/05-offline
+- takeScreenshot: 05-offline
