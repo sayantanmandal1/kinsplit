@@ -104,6 +104,16 @@ jobs:
       EXPO_NO_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reserve space for the API 36 emulator
+        run: |
+          df -h /
+          if [ ! -x /usr/share/dotnet/dotnet ]; then
+            echo "Expected disposable runner .NET installation was not found." >&2
+            exit 1
+          fi
+          du -sh /usr/share/dotnet
+          sudo rm -rf -- /usr/share/dotnet
+          df -h /
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: { node-version: "24", cache: npm }
       - run: npm ci

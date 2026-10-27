@@ -130,11 +130,15 @@ connection strings or payment instruments.
 2. Android debug compilation followed by API 36 emulator journeys using pinned
    Maestro on a fresh runner. The APK passes between jobs as a run-scoped artifact,
    keeping Gradle's build files from exhausting the emulator runner's disk.
-   The test emulator uses an explicit 2 GiB data partition rather than the
-   image's larger default, leaving space for the fixture database and Metro.
+   The test emulator requests a 2 GiB data partition, but API 36 enforces a
+   larger image minimum. The disposable emulator runner removes its unused
+   preinstalled .NET SDK before setup to reserve space for that minimum.
+   No local developer SDK installation is removed.
    The test-only schema/inbox never ships in either production entry point.
    CI saves native screenshots and a **test-only debug APK**; neither is a signed
    Play release. Inspect output for overlays, layout and keyboard problems.
+   When a native journey fails, the helper also attempts bounded emulator-log
+   and screenshot capture in the native test artifact, preserving its exit code.
 3. For a `main` or `master` push only, with `PLAY_PUBLISH_ENABLED=true`, build a
    signed AAB and submit it **directly to the production track**, as requested.
    Either failed prerequisite job blocks publication.

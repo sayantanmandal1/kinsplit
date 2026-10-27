@@ -5,7 +5,25 @@ node --import tsx scripts/e2e-server.mts > test-results/native/fixture.log 2>&1 
 fixture=$!
 (cd mobile && NODE_ENV=development exec node ../node_modules/expo/bin/cli start --localhost --port 8081) > test-results/native/metro.log 2>&1 &
 metro=$!
-trap 'kill "$fixture" "$metro" 2>/dev/null || true' EXIT
+cleanup() {
+  result=$?
+  trap - EXIT
+  if [ "$result" -ne 0 ]; then
+    if ! timeout 15s adb logcat -d -t 1000 > test-results/native/logcat.txt 2>&1; then
+      echo "Could not capture emulator logs." >&2
+    fi
+    if ! timeout 15s adb exec-out screencap -p > test-results/native/failure.png; then
+      echo "Could not capture emulator screenshot." >&2
+    fi
+  fi
+  for helper in "$fixture" "$metro"; do
+    if kill -0 "$helper" 2>/dev/null; then
+      if ! kill "$helper"; then echo "Could not stop native test helper $helper." >&2; fi
+    fi
+  done
+  exit "$result"
+}
+trap cleanup EXIT
 for port in 3101 8081; do
   ready=false
   for attempt in {1..90}; do
