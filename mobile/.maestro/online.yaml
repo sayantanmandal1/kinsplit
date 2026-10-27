@@ -8,6 +8,10 @@ appId: com.sayonaralabs.kinsplit
 - tapOn:
     id: "email"
 - inputText: "native@example.com"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "password"
 - tapOn:
     id: "password"
 - inputText: "E2E-only-password-for-testing-42"
@@ -21,6 +25,10 @@ appId: com.sayonaralabs.kinsplit
 - tapOn:
     id: "name"
 - inputText: "Native Bali test"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "familySize"
 - tapOn:
     id: "familySize"
 - eraseText
@@ -38,6 +46,10 @@ appId: com.sayonaralabs.kinsplit
 - tapOn:
     id: "description"
 - inputText: "Native flights"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "amount-in-inr"
 - tapOn:
     id: "amount-in-inr"
 - inputText: "10000"

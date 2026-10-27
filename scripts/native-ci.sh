@@ -32,7 +32,7 @@ for port in 3101; do
   if [ "$ready" != true ]; then echo "Native test service $port failed to become ready."; exit 1; fi
 done
 adb install test-results/native/apk/app-debug.apk
-maestro test -e SCREENSHOT_DIR="$PWD/test-results/native" mobile/.maestro/online.yaml
+maestro test --debug-output test-results/native/maestro-online -e SCREENSHOT_DIR="$PWD/test-results/native" mobile/.maestro/online.yaml
 kill "$fixture"
 wait "$fixture"
-maestro test -e SCREENSHOT_DIR="$PWD/test-results/native" mobile/.maestro/offline.yaml
+maestro test --debug-output test-results/native/maestro-offline -e SCREENSHOT_DIR="$PWD/test-results/native" mobile/.maestro/offline.yaml
