@@ -4,6 +4,33 @@ This is an operator guide, not evidence that these external systems are already
 configured. Never put secrets in commits, screenshots, issue comments or chat.
 Use Vercel/GitHub environment secrets. Use Node.js 24 LTS for both Vercel projects.
 
+## Hosted verification (2026-10-27)
+
+- Website: https://kinsplit-web.vercel.app
+- API: https://kinsplit-api.vercel.app; direct and website-proxied health returned
+  200 with `{"status":"ok"}`.
+- Supabase organization plan confirmed free; a new KinSplit project was created
+  in Mumbai without modifying the existing inactive project. Version 3 is
+  applied to the private `kinsplit` schema (12 tables).
+- PostgreSQL certificate/hostname verification passed from Vercel with the
+  official Supabase CA. Incoming database SSL enforcement is enabled.
+  PUBLIC/anonymous/authenticated Data API roles lack schema access. The runtime
+  login has no superuser, database/role creation, RLS bypass or schema creation
+  rights.
+- Gmail SMTP TLS authentication passed from Vercel without sending email.
+  Local raw TCP checks timed out; the corporate network was not bypassed and
+  certificate verification was never disabled.
+- Hosted checks passed: unauthorized account/trip requests and maintenance
+  calls, blocked internal proxy routes, rejected cross-origin writes, security
+  headers and disabled support payments. Chromium loaded registration at
+  desktop and 390px phone widths without runtime errors or horizontal overflow.
+- Android release URL variables point to these endpoints. Play publishing
+  remains disabled. No signed-device or Play submission verification is implied.
+- Still required: actual verification/reset email delivery, authenticated
+  hosted accounting/invite/export/deletion journeys, provider backup/log
+  retention verification, signed Android acceptance and external payment/Play
+  prerequisites. These smoke checks are not a complete hosted E2E pass.
+
 ## Two Vercel projects, one database
 
 Create separate projects from the same private repository:
@@ -13,10 +40,13 @@ Create separate projects from the same private repository:
 | Website | `web` | [web/vercel.json](web/vercel.json) |
 | Backend | `backend` | [backend/vercel.json](backend/vercel.json) |
 
-Enable access to files outside the root directory for both projects so the shared
+Enable access to files outside the root directory for both projects
+(`sourceFilesOutsideRootDirectory=true`) so the shared
 workspace and root lockfile are included. Keep install/build overrides consistent
-with these files. The backend uses a conventional Node function at `api/index.ts`;
-do not deploy `src/server.ts` as a persistent process. It lazily prepares one
+with these files. The backend uses a conventional Node function at `api/index.ts`.
+Its function configuration explicitly includes `../shared/**` so the workspace
+package is present at runtime, not just during installation.
+Do not deploy `src/server.ts` as a persistent process. It lazily prepares one
 Fastify instance per function, shares concurrent initialization and reuses a
 bounded database pool. Startup failures return 503 and allow a later retry.
 The backend configuration sets `NODEJS_HELPERS=0` so Fastify owns raw request
@@ -40,6 +70,12 @@ Use [backend/.env.example](backend/.env.example) as the complete key list:
   the least-privilege runtime role. Never disable certificate validation.
 - `DATABASE_TLS=true`, `DATABASE_POOL_MAX=3` initially. Total connections scale
   with function instances: check your provider's limit and pooler mode.
+- `DATABASE_CA_CERT`: optional provider-issued PEM CA, obtained through the
+  provider's authenticated dashboard or documented HTTPS download. Supabase
+  requires its database CA for full verification. Keep certificate and hostname
+  verification enabled; never trust a certificate obtained from an unverified
+  database connection. Connection-string SSL options cannot override these
+  explicit settings.
 - `WEB_ORIGIN` and `PUBLIC_WEB_URL`: the exact canonical HTTPS website origin,
   with no trailing path. Do not use wildcard origins.
 - SMTP host/port/auth, a verified sender in `MAIL_FROM`, and TLS. Port 465 uses
@@ -60,6 +96,30 @@ configuration before switching production traffic. The migration is serialized
 with an advisory lock. Function startup requires schema version 3 and does not
 migrate on customer requests. Do not run destructive migrations from Vercel
 preview deployments or point preview/test suites at the production database.
+
+For a non-mutating connection check, run
+`node --env-file-if-exists=backend/.env --import tsx scripts/verify-services.mjs` from the
+repository root. This verifies PostgreSQL certificates and session TLS, lists
+table names in the connection's current schema without reading application rows,
+and verifies SMTP login
+without sending email. It always requires TLS, regardless of local development
+settings. Failures report only service names and sanitized error codes.
+If a local corporate network blocks database or SMTP ports, run this check in
+the authorized hosting environment; a local timeout does not establish whether
+the same credentials work from Vercel. Do not disable TLS to bypass a timeout.
+
+For Supabase, keep application tables in a private `kinsplit` schema, not the
+Data API's exposed `public` schema. The runtime login should have only schema
+usage and table SELECT/INSERT/UPDATE/DELETE, without ownership, schema creation,
+role administration or RLS bypass. Grant only SELECT on `schema_migrations`.
+Revoke schema/table access from PUBLIC, `anon` and `authenticated`; do not add
+the private schema to PostgREST's exposed schemas. Set the runtime role's
+`search_path` to `kinsplit` and enable Supabase's incoming SSL enforcement.
+Run future migrations with a separate administrator connection whose
+`search_path` is explicitly `kinsplit`; the runtime login intentionally cannot
+run DDL. Keep administrator credentials outside the deployed application.
+Both Vercel function configurations use Mumbai (`bom1`); confirm your plan
+supports that region before deployment.
 
 ### Website environment
 

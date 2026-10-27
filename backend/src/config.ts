@@ -7,6 +7,7 @@ const schema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3001),
   DATABASE_URL: z.string().url(),
   DATABASE_TLS: boolean.default(false),
+  DATABASE_CA_CERT: z.string().optional(),
   DATABASE_POOL_MAX: z.coerce.number().int().min(1).max(10).default(3),
   CRON_SECRET: z.string().default(""),
   VERCEL: z.enum(["1"]).optional(),

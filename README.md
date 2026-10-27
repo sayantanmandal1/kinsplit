@@ -6,6 +6,14 @@ An original, India-first family expense splitter: a Node.js/PostgreSQL API, resp
 
 **Status: release candidate, not an approved public launch.** Core accounting, account deletion, website support-payment verification and deployment/release configuration are implemented. Local tests use PostgreSQL and explicit payment fixtures. Hosted email/payments, signed native installation/update tests, provider retention settings and Google Play approval still require verification. Do not put customer data in the local development deployment.
 
+Hosted release-candidate endpoints: [website](https://kinsplit-web.vercel.app)
+and [API health](https://kinsplit-api.vercel.app/health). The Vercel deployments
+use a separate Supabase free-plan database in Mumbai, verified database TLS,
+a private application schema and a restricted runtime login. Cloud SMTP
+authentication and hosted HTTP/browser smoke checks passed; actual mailbox
+delivery and complete authenticated hosted journeys remain unverified. See the
+[deployment evidence and remaining gates](DEPLOYMENT.md#hosted-verification-2026-10-27).
+
 ## Layout
 
 ```text
@@ -31,6 +39,12 @@ npm run db:migrate
 ```
 
 `setup` generates a random development PostgreSQL password and creates ignored environment files without overwriting existing files. Never commit those files. Use the examples for deployment; replace every `<REPLACE_ME>` locally.
+
+If your ignored backend configuration has been changed to hosted credentials,
+do not use it for these local migrations or tests. Use an isolated development
+database instead; the test suite creates and drops fixture schemas. Hosted
+runtime credentials intentionally cannot run migrations. Keep the separately
+ignored migration configuration administrator-only.
 
 Start API and website in **separate terminals**:
 

@@ -1,10 +1,24 @@
 import pg, { type PoolClient, type QueryResultRow } from "pg";
 import type { Config } from "./config.js";
 
+export function connectionOptions(config: Pick<Config, "DATABASE_URL" | "DATABASE_TLS" | "DATABASE_CA_CERT">): pg.PoolConfig {
+  const url = new URL(config.DATABASE_URL);
+  if (!["postgres:", "postgresql:"].includes(url.protocol)) throw new Error("DATABASE_URL must use PostgreSQL.");
+  // SECURITY_NOTE: URL parameters must not override explicit certificate verification.
+  for (const key of ["sslmode", "sslcert", "sslkey", "sslrootcert", "ssl", "sslnegotiation"]) {
+    url.searchParams.delete(key);
+  }
+  return {
+    connectionString: url.toString(),
+    ssl: config.DATABASE_TLS
+      ? { rejectUnauthorized: true, ...(config.DATABASE_CA_CERT ? { ca: config.DATABASE_CA_CERT } : {}) }
+      : false
+  };
+}
+
 export function createPool(config: Config) {
   return new pg.Pool({
-    connectionString: config.DATABASE_URL,
-    ssl: config.DATABASE_TLS ? { rejectUnauthorized: true } : false,
+    ...connectionOptions(config),
     max: config.DATABASE_POOL_MAX, connectionTimeoutMillis: 5000, idleTimeoutMillis: 30000,
     statement_timeout: 30000, idle_in_transaction_session_timeout: 30000
   });
