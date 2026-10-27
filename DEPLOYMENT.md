@@ -150,8 +150,14 @@ connection strings or payment instruments.
    signed AAB and submit it **directly to the production track**, as requested.
    Either failed prerequisite job blocks publication.
 
-The source workflow is configured, but its first successful native/cloud run and
-your device checks are required evidence before enabling production publishing.
+The first successful complete verification run is
+[40525642751](https://github.com/sayantanmandal1/kinsplit/actions/runs/40525642751)
+on 27 October 2026, at commit `190cae3`. Verification, APK compilation and
+online/offline API 36 emulator journeys passed; production publication was
+intentionally skipped. The native artifact contains reviewed ledger and offline
+screenshots. This proves selected test-endpoint workflows, not production
+signing, live integrations, real-device updates or full store readiness.
+Complete the remaining hosted and signed-device checks before enabling publishing.
 An AAB is the Play upload format; Google generates device-specific APKs. The
 debug APK artifact is for CI/testing, not customers.
 

@@ -66,7 +66,7 @@ Use a compatible Expo Go installation or a development build with an Android emu
 
 For a physical phone, set `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WEB_URL` to reachable development URLs. Bind the API to a reachable interface only on a trusted development network and scope your firewall rule appropriately. A computer's `localhost` is not the phone's `localhost`.
 
-**Release builds require HTTPS URLs** and reject development HTTP configuration at runtime. Set the production URLs before building. Native compilation, signing, emulator/physical-device behavior and Play submission have not yet been validated.
+**Release builds require HTTPS URLs** and reject development HTTP configuration at runtime. Set the production URLs before building. Native debug compilation and selected API 36 emulator journeys now pass in CI. Production signing, physical-device behavior and Play submission still require validation. The explicit CI fixture mode is restricted to exact emulator origins and rejected by production configuration.
 
 Verification and password reset open the website. Return to the app afterward. Invitations can open the installed app via `kinsplit://join?invite=...`, or be pasted into its invitation field. Verified App Links are generated for the configured HTTPS website's `/join` path; the website still needs your real Play signing certificate association. Automatic post-install deferred linking is not implemented.
 
@@ -170,6 +170,16 @@ Tests cover weighted-ticket overrides, advance exclusion, refund conservation, a
 Browser E2E starts an isolated PostgreSQL schema, a loopback-only fixture inbox and a production website build. It never adds test routes to the production API. It tests real registration/verification/login, weighted preview and saved expenses, advance exclusion, report downloads, refunds, archival, both deletion paths and phone-width dark/reduced-motion navigation. The account flow also tests public hash-link navigation and modal focus restoration. Generated reports and screenshot evidence are in ignored test output.
 
 Android export verifies Metro/Hermes bundling, **not** a signed APK/AAB or actual SecureStore/sharing behavior on a device. Native CI compiles a debug APK and runs Maestro login, creation, expense and offline-snapshot journeys on an API 36 emulator. A green native CI result is required before automatic production publishing. These selected journeys are not exhaustive device testing.
+
+On 27 October 2026, [CI run 40525642751](https://github.com/sayantanmandal1/kinsplit/actions/runs/40525642751)
+passed the 43 API/accounting/client tests, four browser journeys, all typechecks,
+dependency audit, Hermes export, APK compilation and both native journeys.
+The emulator signed in, created a four-person family trip, saved an INR 10,000
+expense, then relaunched with the fixture API stopped and displayed the saved
+trip in read-only offline mode. Native ledger and offline screenshots were
+reviewed from the run artifact. The APK uses test signing and fixture endpoints;
+it is not a customer release. File sharing, real signed updates, native deletion,
+deep links and broader accessibility/device coverage remain separate gates.
 
 Local browser validation also exercised registration through real Mailpit SMTP, verification, cookie login, trip/family creation, the 4:2:3 preview, expense persistence and a confirmed INR 200,000 advance. The resulting UI showed INR 10,000 spending and INR 194,444.45 owed by the recipient family. Desktop light mode and phone-width dark/reduced-motion navigation were checked without horizontal overflow.
 
