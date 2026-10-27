@@ -10,9 +10,9 @@ ${marker}
 if (System.getenv("KINSPLIT_NATIVE_TEST") == "true") {
     react { debuggableVariants = [] }
     android { buildTypes { debug { debuggable false } } }
-    tasks.withType(com.facebook.react.tasks.BundleHermesCTask).configureEach {
-        if (name == "createBundleDebugJsAndAssets") {
-            doFirst { devEnabled.set(true) }
+    androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) {
+        tasks.named("createBundleDebugJsAndAssets", com.facebook.react.tasks.BundleHermesCTask).configure {
+            devEnabled.set(true)
         }
     }
 }
