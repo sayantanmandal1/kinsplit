@@ -15,7 +15,7 @@ for port in 3101 8081; do
   if [ "$ready" != true ]; then echo "Native test service $port failed to become ready."; exit 1; fi
 done
 adb reverse tcp:8081 tcp:8081
-adb install mobile/android/app/build/outputs/apk/debug/app-debug.apk
+adb install test-results/native/apk/app-debug.apk
 maestro test -e SCREENSHOT_DIR="$PWD/test-results/native" mobile/.maestro/online.yaml
 kill "$fixture"
 wait "$fixture"

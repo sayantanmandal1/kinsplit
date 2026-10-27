@@ -127,7 +127,9 @@ connection strings or payment instruments.
 
 1. Clean install, dependency audit, all TypeScript projects, accounting/API tests,
    production-browser E2E and Android Hermes export.
-2. Android debug compilation and API 36 emulator journeys using pinned Maestro.
+2. Android debug compilation followed by API 36 emulator journeys using pinned
+   Maestro on a fresh runner. The APK passes between jobs as a run-scoped artifact,
+   keeping Gradle's build files from exhausting the emulator runner's disk.
    The test-only schema/inbox never ships in either production entry point.
    CI saves native screenshots and a **test-only debug APK**; neither is a signed
    Play release. Inspect output for overlays, layout and keyboard problems.
