@@ -127,6 +127,7 @@ jobs:
           api-level: 36
           arch: x86_64
           target: google_apis
+          disk-size: 2G
           disable-animations: true
           script: bash scripts/native-ci.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -130,6 +130,8 @@ connection strings or payment instruments.
 2. Android debug compilation followed by API 36 emulator journeys using pinned
    Maestro on a fresh runner. The APK passes between jobs as a run-scoped artifact,
    keeping Gradle's build files from exhausting the emulator runner's disk.
+   The test emulator uses an explicit 2 GiB data partition rather than the
+   image's larger default, leaving space for the fixture database and Metro.
    The test-only schema/inbox never ships in either production entry point.
    CI saves native screenshots and a **test-only debug APK**; neither is a signed
    Play release. Inspect output for overlays, layout and keyboard problems.
