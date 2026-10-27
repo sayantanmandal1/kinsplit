@@ -18,18 +18,22 @@ export class ApiClient {
     return groups;
   }
   async request<T>(path: string, method = "GET", body?: unknown): Promise<T> {
-    const response = await fetch(`${this.baseUrl}${path}`, {
-      method, credentials: this.token ? "omit" : "include",
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(`${this.baseUrl}${path}`, {
+        method, credentials: this.token ? "omit" : "include",
       headers: { ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}) },
-      body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(30000)
-    });
-    const data: unknown = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
-    if (!response.ok) {
-      const message = typeof data === "object" && data !== null && "message" in data && typeof data.message === "string" ? data.message : "The request failed.";
-      throw new ApiError(message, response.status);
-    }
-    return data as T;
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: controller.signal
+      });
+      const data: unknown = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
+      if (!response.ok) {
+        const message = typeof data === "object" && data !== null && "message" in data && typeof data.message === "string" ? data.message : "The request failed.";
+        throw new ApiError(message, response.status);
+      }
+      return data as T;
+    } finally { clearTimeout(timeout); }
   }
 }
 import type { Group } from "./index.js";
