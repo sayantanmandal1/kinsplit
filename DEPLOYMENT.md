@@ -139,6 +139,8 @@ connection strings or payment instruments.
    Play release. Inspect output for overlays, layout and keyboard problems.
    When a native journey fails, the helper also attempts bounded emulator-log
    and screenshot capture in the native test artifact, preserving its exit code.
+   Metro's localhost-only listener can resolve to IPv6; its readiness check
+   uses `localhost`, while the fixture API uses its explicit IPv4 bind address.
 3. For a `main` or `master` push only, with `PLAY_PUBLISH_ENABLED=true`, build a
    signed AAB and submit it **directly to the production track**, as requested.
    Either failed prerequisite job blocks publication.

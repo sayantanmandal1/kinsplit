@@ -27,7 +27,12 @@ trap cleanup EXIT
 for port in 3101 8081; do
   ready=false
   for attempt in {1..90}; do
-    if curl --fail --silent "http://127.0.0.1:$port/$([ "$port" = 3101 ] && echo health || echo status)" >/dev/null; then ready=true; break; fi
+    if [ "$port" = 3101 ]; then
+      endpoint="http://127.0.0.1:3101/health"
+    else
+      endpoint="http://localhost:8081/status"
+    fi
+    if curl --fail --silent --max-time 5 "$endpoint" >/dev/null; then ready=true; break; fi
     sleep 2
   done
   if [ "$ready" != true ]; then echo "Native test service $port failed to become ready."; exit 1; fi
