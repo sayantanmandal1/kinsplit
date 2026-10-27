@@ -10,6 +10,9 @@ ${marker}
 if (System.getenv("KINSPLIT_NATIVE_TEST") == "true") {
     react { debuggableVariants = [] }
     android { buildTypes { debug { debuggable false } } }
+    tasks.withType(com.facebook.react.tasks.BundleHermesCTask).configureEach {
+        if (name == "createBundleDebugJsAndAssets") { devEnabled.set(true) }
+    }
 }
 def releaseKey = System.getenv("KINSPLIT_RELEASE_KEYSTORE")
 if (releaseKey) {
