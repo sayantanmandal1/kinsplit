@@ -7,6 +7,10 @@ module.exports = config => withAppBuildGradle(config, mod => {
   // SECURITY_NOTE: never allow Expo's debug keystore fallback to sign a release; secrets only enter Gradle via CI environment.
   mod.modResults.contents += `
 ${marker}
+if (System.getenv("KINSPLIT_NATIVE_TEST") == "true") {
+    react { debuggableVariants = [] }
+    android { buildTypes { debug { debuggable false } } }
+}
 def releaseKey = System.getenv("KINSPLIT_RELEASE_KEYSTORE")
 if (releaseKey) {
     ["KINSPLIT_KEYSTORE_PASSWORD", "KINSPLIT_KEY_ALIAS", "KINSPLIT_KEY_PASSWORD"].each {
