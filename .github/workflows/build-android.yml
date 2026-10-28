@@ -20,7 +20,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    environment: google-play-production
     concurrency: { group: android-manual-build, cancel-in-progress: false }
     env:
       CI: "1"

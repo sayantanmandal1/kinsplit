@@ -40,17 +40,19 @@ installs. This file is your **upload key**, which proves an upload is yours.
 
 Open your repository in GitHub:
 
-**Settings -> Environments -> New environment -> `google-play-production`**.
-If it already exists, open it instead. Restrict its deployment branches to `main`.
+**Settings -> Secrets and variables -> Actions**.
+The build-only workflow uses repository settings, so it does not depend on paid
+private-repository environment-secret support. Restrict who can push code or
+edit workflows, and run this workflow only from trusted `main`.
 
-Add these **environment variables**:
+On the **Variables** tab, add these **repository variables**:
 
 | Name | Value |
 | --- | --- |
 | `PUBLIC_API_URL` | `https://kinsplit-api.vercel.app` |
 | `PUBLIC_WEB_URL` | `https://kinsplit-web.vercel.app` |
 
-Add these **environment secrets** (not variables):
+On the **Secrets** tab, add these **repository secrets** (not variables):
 
 | Name | Value |
 | --- | --- |
@@ -153,3 +155,6 @@ fix problems and apply for production access after meeting the requirement.
 Approval is not automatic.
 
 Final production automation and the Play service account come later.
+The production publish workflow uses its separate `google-play-production`
+environment; review its protection and private-repository plan support before
+enabling it. The manual build-only workflow never uses that publishing job.

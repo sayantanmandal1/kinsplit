@@ -1,0 +1,18 @@
+{
+  "status": "draft-native-test-build-not-final-signed-release",
+  "capturedAt": "2026-10-28T20:40:28.277Z",
+  "serial": "emulator-5554",
+  "width": 1200,
+  "height": 1920,
+  "device": "sdk_gphone64_x86_64",
+  "android": "16",
+  "density": "Physical density: 320",
+  "sourceCommit": "ea9a5c3ba28f308d8450e7eecf1bf9aff74048e1",
+  "sampleData": "Fictional local fixture; no production accounts or payments",
+  "screenshots": [
+    "01-trip-overview.png",
+    "02-family-balances.png",
+    "03-trip-insights.png",
+    "04-expense-preview.png"
+  ]
+}

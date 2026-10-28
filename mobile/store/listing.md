@@ -51,11 +51,11 @@ resized phone captures.
 
 - [icon.png](icon.png): original 512 x 512 store icon.
 - [feature-graphic.png](feature-graphic.png): original 1024 x 500 feature graphic.
-- Native screenshots: **not yet approved for the store**. The emulator CI generates
-  real images under its `android-test-results` artifact. Review and recapture with
-  representative sample data, no development overlays, no real customer contacts,
-  and the final signed build before uploading. Browser screenshots are not native
-  screenshots and must not be presented as such.
+- [Native screenshot drafts](screenshots/README.md): four real captures each for
+  phone, 7-inch tablet, 10-inch tablet and Android desktop, using fictional data.
+  **Not yet approved against the final signed build.** Compare before upload and
+  recapture changed UI. Android XR assets are not supplied or validated. Browser
+  screenshots are not native screenshots and must not be presented as such.
 
 Use the original teal/cream leaf icon consistently for the launcher and listing.
 Capture the final signed native build in this order: trip overview with family

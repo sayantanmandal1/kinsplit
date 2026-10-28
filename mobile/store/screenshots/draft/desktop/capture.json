@@ -1,0 +1,20 @@
+{
+  "status": "draft-native-test-build-not-final-signed-release",
+  "capturedAt": "2026-10-28T21:17:31.744Z",
+  "serial": "emulator-5558",
+  "width": 1920,
+  "height": 1080,
+  "device": "sdk_gpc_x86_64",
+  "android": "14",
+  "virtualDevice": "kinsplit-store-desktop\r\r\nOK",
+  "display": "Physical size: 1920x1080",
+  "density": "Physical density: 160",
+  "sourceCommit": "8e0e79a2becd4c261a1ed784b3e573132b796b51",
+  "sampleData": "Fictional local fixture; no production accounts or payments",
+  "screenshots": [
+    "01-trip-overview.png",
+    "02-family-balances.png",
+    "03-trip-insights.png",
+    "04-expense-preview.png"
+  ]
+}
