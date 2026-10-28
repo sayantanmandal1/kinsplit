@@ -227,6 +227,11 @@ debug APK artifact is for CI/testing, not customers.
 
 ### One-time prerequisites
 
+For first-time signing, private GitHub secret entry, a build-only AAB/APK workflow
+and manual closed-test upload, follow the
+[beginner walkthrough](mobile/store/FIRST-RELEASE.md). The build-only workflow
+never submits to Play and does not require a Google service-account key.
+
 1. Create your Play Console account using your correct legal identity. As checked
    on 27 October 2026, Google lists a US$25 one-time registration fee. Sayonara
    Labs is the proposed public publisher name, not a substitute for legal

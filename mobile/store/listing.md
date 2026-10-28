@@ -44,6 +44,11 @@ your bank or payment app before confirming receipt.
 
 ## Listing assets
 
+See the [first-release walkthrough](FIRST-RELEASE.md) for signing, screenshot
+formats and closed-test upload. Four high-resolution screenshots concern
+promotional eligibility; do not populate unsupported device sections with
+resized phone captures.
+
 - [icon.png](icon.png): original 512 x 512 store icon.
 - [feature-graphic.png](feature-graphic.png): original 1024 x 500 feature graphic.
 - Native screenshots: **not yet approved for the store**. The emulator CI generates

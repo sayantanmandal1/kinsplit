@@ -1,0 +1,74 @@
+name: Build signed Android bundle (no publishing)
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "Unused Play version code, 1-99999. Increase for each new upload."
+        required: true
+        default: "1"
+        type: string
+      app_version:
+        description: "User-visible version (for example 1.0.0)"
+        required: true
+        default: "1.0.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: google-play-production
+    concurrency: { group: android-manual-build, cancel-in-progress: false }
+    env:
+      CI: "1"
+      KINSPLIT_PRODUCTION: "true"
+      EXPO_PUBLIC_RELEASE_APPROVED: "true"
+      EXPO_PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+      EXPO_PUBLIC_WEB_URL: ${{ vars.PUBLIC_WEB_URL }}
+      KINSPLIT_ANDROID_VERSION_CODE: ${{ inputs.version_code }}
+      KINSPLIT_APP_VERSION: ${{ inputs.app_version }}
+      KINSPLIT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KINSPLIT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KINSPLIT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: "24", cache: npm }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with: { distribution: temurin, java-version: "17" }
+      - name: Validate settings and restore upload key
+        env:
+          UPLOAD_KEY_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          export KINSPLIT_RELEASE_KEYSTORE="$RUNNER_TEMP/kinsplit-upload.jks"
+          echo "KINSPLIT_RELEASE_KEYSTORE=$KINSPLIT_RELEASE_KEYSTORE" >> "$GITHUB_ENV"
+          node scripts/release-settings.mjs --build-only
+      - run: npm ci
+      - run: npm run audit
+      - run: npm run typecheck
+      - run: npm exec --workspace mobile -- expo prebuild --platform android --no-install
+      - name: Build signed AAB and installable APK
+        run: |
+          chmod +x mobile/android/gradlew
+          cd mobile/android
+          ./gradlew bundleRelease assembleRelease --no-daemon --max-workers=2
+      - name: Verify release signatures
+        run: |
+          jarsigner -verify -verbose -certs mobile/android/app/build/outputs/bundle/release/app-release.aab > "$RUNNER_TEMP/aab-verification.txt"
+          grep -q "jar verified." "$RUNNER_TEMP/aab-verification.txt"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose mobile/android/app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signed-android-${{ inputs.version_code }}
+          path: |
+            mobile/android/app/build/outputs/bundle/release/app-release.aab
+            mobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove temporary signing material
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/kinsplit-upload.jks" "$RUNNER_TEMP/aab-verification.txt"
