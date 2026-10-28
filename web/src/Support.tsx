@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { ApiClient } from "@kinsplit/shared/api";
 import { formatMoney, parseMoney } from "@kinsplit/shared";
+import { ArrowUpRight, Copy } from "lucide-react";
+
+const supportUpiId = "msayantan05@okicici";
 
 type PaymentResult = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 type Checkout = {
@@ -35,8 +38,21 @@ export default function Support({ api, enabled }: { api: ApiClient; enabled: boo
   async function submit(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     try {
+      if (!/^\d+(?:\.\d{1,2})?$/.test(amount) || Number(amount) < 1 || Number(amount) > 100_000) {
+        throw new Error("Choose an amount from INR 1 to INR 100,000, with at most two decimal places.");
+      }
       const paise = parseMoney(amount);
       if (paise < 100 || paise > 10_000_000) throw new Error("Choose an amount from INR 1 to INR 100,000.");
+      if (!enabled) {
+        const parameters = new URLSearchParams({
+          pa: supportUpiId, pn: "KinSplit developer", am: (paise / 100).toFixed(2),
+          cu: "INR", tn: "Optional support for KinSplit"
+        });
+        window.location.assign(`upi://pay?${parameters}`);
+        setMessage("Requested your UPI app. If nothing opens, copy the UPI ID and pay from your app. Check your bank before retrying; KinSplit cannot confirm this payment.");
+        setBusy(false);
+        return;
+      }
       const order = await api.request<{ id: string; keyId: string; amount: number; currency: string }>("/support/orders", "POST", { id: crypto.randomUUID(), amount: paise });
       await loadCheckout();
       if (!window.Razorpay) throw new Error("Secure checkout is unavailable.");
@@ -56,7 +72,17 @@ export default function Support({ api, enabled }: { api: ApiClient; enabled: boo
     } catch (error) { setBusy(false); setError(error instanceof Error ? error.message : "Checkout could not start."); }
   }
   return <div className="support-content"><p>Optional support helps cover running costs and future improvements. No features are locked behind a tip, and a tip does not purchase custom development or priority service.</p>
-    {!enabled ? <p className="alert">Payments are not enabled. Merchant approval, keys and webhook configuration must be completed first. No money can be collected here yet.</p> : <form className="form" onSubmit={submit}><label className="field"><span>Choose your support amount in INR</span><input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value)} disabled={busy} required /></label><p className="muted">Website payments are processed by Razorpay. Verify the merchant and amount in checkout. Support is entirely optional.</p><button className="button primary" disabled={busy}>{busy ? "Checkout in progress..." : `Support with ${formatMoney(Number(amount) * 100 || 0)}`}</button></form>}
+    <form className="form" onSubmit={submit}><label className="field"><span>Choose your support amount in INR</span><input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value)} disabled={busy} required /></label>
+      {enabled ? <p className="muted">Website payments are processed by Razorpay. Verify the merchant and amount in checkout. Support is entirely optional.</p> : <>
+        <div className="upi-recipient"><span className="field"><span>Developer UPI ID</span><strong>{supportUpiId}</strong></span><button type="button" className="button secondary" onClick={() => {
+          void navigator.clipboard.writeText(supportUpiId)
+            .then(() => { setError(""); setMessage("UPI ID copied. Paste it into your payment app and verify the recipient."); })
+            .catch(() => setError("Could not copy the UPI ID. Select and copy the displayed ID manually."));
+        }}><Copy size={16} />Copy UPI ID</button></div>
+        <p className="muted">On a supported phone, this opens your UPI app or an app chooser. On a computer, copy the UPI ID into your phone's payment app. Verify the recipient's bank-displayed name and amount before paying.</p>
+        <p className="muted">A voluntary personal tip only: no purchase, tax-deductible donation, premium access or promised modifications. KinSplit cannot verify direct UPI payments, and tips never affect your trip balances.</p>
+      </>}
+      <button className="button primary" disabled={busy}>{busy ? "Checkout in progress..." : enabled ? `Support with ${formatMoney(Number(amount) * 100 || 0)}` : <><ArrowUpRight size={17} />Pay with UPI</>}</button></form>
     {message && <p className="alert" role="status">{message}</p>}{error && <p className="alert error" role="alert">{error}</p>}
   </div>;
 }

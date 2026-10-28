@@ -158,7 +158,21 @@ Spreadsheet text is protected against formula injection. PDF uses standard built
 
 ### Developer support
 
-The website contains an optional Razorpay checkout for a custom amount from INR 1 to INR 100,000. It remains disabled until `SUPPORT_ENABLED=true` and complete merchant credentials are configured. Orders are priced on the server and persisted before contacting the provider. Browser signatures and raw-body webhook signatures are checked; a separate provider lookup must confirm capture before a payment is labelled paid. Authorized payments are not treated as captured. Replays are idempotent and late authorization events cannot downgrade captured records.
+The website offers optional personal tips from INR 1 to INR 100,000. With gateway
+checkout disabled, it opens a `upi://pay` link addressed to `msayantan05@okicici`.
+Compatible phones choose the handler; a default app cannot be guaranteed.
+Desktop users and phones without a handler can copy the UPI ID. Users must
+verify the bank-displayed recipient and amount. No payment success, app payment
+record, entitlement or trip-balance change is inferred from this handoff.
+Real UPI app/device testing remains required.
+
+Razorpay checkout remains disabled until `SUPPORT_ENABLED=true` and complete
+merchant credentials are configured; that flag controls the gateway, not the
+direct personal-tip link. Orders are priced on the server and persisted before
+contacting the provider. Browser signatures and raw-body webhook signatures are
+checked; a separate provider lookup must confirm capture before a gateway
+payment is labelled paid. Authorized payments are not treated as captured.
+Replays are idempotent and late authorization events cannot downgrade captured records.
 
 Merchant approval/KYC and transaction charges are external requirements; this is not a promise of free payment processing. Ambiguous order-creation failures are deliberately not silently retried. Reconcile them using the provider dashboard before a user makes another payment. No patron entitlement or custom-development purchase is implemented. Payment tests use explicit provider fixtures, not a live gateway.
 
@@ -182,6 +196,14 @@ API tests create a uniquely named schema, apply the migration, and remove **only
 Tests cover weighted-ticket overrides, advance exclusion, refund conservation, all split modes, multiple payers, transfer confirmation, membership claims, authorization, CSRF, archive/removal history, password resets, export file signatures/content and malformed inputs. Seeded property tests exercise 2,000 allocations.
 
 Browser E2E starts an isolated PostgreSQL schema, a loopback-only fixture inbox and a production website build. It never adds test routes to the production API. It tests real registration/verification/login, weighted preview and saved expenses, advance exclusion, report downloads, refunds, archival, both deletion paths and phone-width dark/reduced-motion navigation. The account flow also tests public hash-link navigation and modal focus restoration. Generated reports and screenshot evidence are in ignored test output.
+
+Additional website regressions cover 12 viewports from 320px phones through
+1920px desktops and short landscape windows, registration and sample-trip tabs,
+a visible sample-trip exit, no nested trip-list scrollbar, and support-dialog
+reflow at 200% root text size. Direct-UPI checks assert the exact recipient,
+currency and decimal amount, friendly validation and clipboard failures, and
+never claim bank-confirmed success. Necessary content and dialog scrolling is
+preserved; this matrix is not a guarantee for every browser or physical device.
 
 Android export verifies Metro/Hermes bundling, **not** a signed APK/AAB or actual SecureStore/sharing behavior on a device. Native CI compiles a debug APK and runs Maestro login, creation, expense and offline-snapshot journeys on an API 36 emulator. A green native CI result is required before automatic production publishing. These selected journeys are not exhaustive device testing.
 

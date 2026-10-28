@@ -88,7 +88,11 @@ Use [backend/.env.example](backend/.env.example) as the complete key list:
   Defaults are seven; configure provider expiry to match. Setting environment
   values does **not** itself change provider backup/log retention.
 - `SUPPORT_ENABLED=false` initially. Add complete Razorpay keys and webhook
-  secret only after approval and test-mode verification.
+  secret only after approval and test-mode verification. This flag gates
+  Razorpay checkout; the website can still offer an optional direct UPI tip.
+  Direct UPI handoffs are not verified payments and never create ledger entries
+  or bank-confirmed payment records. Test app handling on a real phone and use
+  the displayed copyable UPI ID when no handler is available.
 - `PLAY_STORE_URL`: leave empty until a real listing is available.
 
 Run `npm run db:migrate` from a trusted environment with the deployment

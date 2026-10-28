@@ -5,7 +5,10 @@
 - Support: msayantan06@gmail.com
 - Category: Finance (confirm in Play Console)
 - Language: English (India)
-- Website/privacy/deletion URLs: set your actual domain before submission.
+- Website: https://kinsplit-web.vercel.app
+- Privacy: https://kinsplit-web.vercel.app/privacy
+- Deletion: https://kinsplit-web.vercel.app/delete-account
+- Verify these URLs and their disclosures again before submission.
 
 ## App name
 
@@ -48,6 +51,15 @@ your bank or payment app before confirming receipt.
   representative sample data, no development overlays, no real customer contacts,
   and the final signed build before uploading. Browser screenshots are not native
   screenshots and must not be presented as such.
+
+Use the original teal/cream leaf icon consistently for the launcher and listing.
+Capture the final signed native build in this order: trip overview with family
+balances, family-size expense preview (4:2:3), advance recorded separately from
+spending, family memberships, insights and report sharing. Use fictional names
+and data, readable system text and no development overlays, real emails or UPI
+payment screens. Review both light/dark status-bar contrast and phone cropping.
+Do not use the website's UPI support page as an Android store screenshot; that
+payment handoff is website-only pending Play-policy review.
 
 ## Data safety preparation (not an attestation)
 

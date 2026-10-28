@@ -96,7 +96,8 @@ test("real account, weighted expense, advance, reports, correction, archive and 
   await expect(page.getByRole("button", { name: "Add expense", exact: true }).first()).toBeDisabled();
   await page.getByRole("button", { name: "Reopen trip", exact: true }).click();
   await page.getByRole("button", { name: "Support the developer", exact: true }).click();
-  await expect(page.getByRole("dialog")).toContainText("Payments are not enabled");
+  await expect(page.getByRole("dialog")).toContainText("msayantan05@okicici");
+  await expect(page.getByRole("button", { name: "Pay with UPI" })).toBeVisible();
   await page.getByRole("button", { name: "Close dialog" }).click();
   await page.getByRole("button", { name: "Account & privacy" }).click();
   dialog = page.getByRole("dialog");

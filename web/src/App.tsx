@@ -138,6 +138,7 @@ function Application() {
     return () => { active = false; clearInterval(timer); };
   }, [selected, demo]);
   function signOutLocally() {
+    if (demo) { exitDemo(); return; }
     setUser(null); setDetail(null); setGroups([]); setSelected(""); setDemo(false); setModal(null);
     setInvitations([]); clearInvite();
   }
@@ -151,6 +152,12 @@ function Application() {
   function explore() {
     setDemo(true); setUser(demoUser); setDetail(demoDetail); setGroups([demoDetail.group]);
     setSelected(demoDetail.group.id); setError("");
+  }
+  function exitDemo() {
+    setUser(null); setDetail(null); setGroups([]); setSelected(""); setDemo(false);
+    setModal(null); setNotice(""); setError(""); setTab("Overview");
+    setQuery(""); setTypeFilter("all"); setDateFilter("");
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
   function open(next: typeof modal) {
     if (demo && next !== "help" && next !== "support" && next !== "menu") {
@@ -189,13 +196,14 @@ function Application() {
         {!demo && <button className="nav-item" onClick={() => open("account")}><Settings2 size={18} />Account & privacy</button>}
         <LegalLinks />
         <div className="profile"><span className="avatar">{initials(user.displayName)}</span><div><strong>{user.displayName}</strong><small>@{user.username}</small></div><button className="icon-button" aria-label={demo ? "Exit demo" : "Sign out"} onClick={() => void action(async () => {
+          if (demo) { exitDemo(); return; }
           if (!demo) await api.request("/auth/logout", "POST");
           setUser(null); setDetail(null); setGroups([]); setSelected(""); setDemo(false);
         })}><LogOut size={17} /></button></div>
       </div>
     </aside>
     <main className="main-content">
-      <header className="topbar"><span>Less math. More memories.</span><div><span className="status-dot" />{demo ? "Read-only sample trip" : "Your shared space"}<span className="mini-avatar">{initials(user.displayName)}</span><button className="icon-button mobile-menu-button" onClick={() => open("menu")} aria-label="Open navigation"><Menu size={20} /></button></div></header>
+      <header className="topbar"><span>Less math. More memories.</span><div>{demo ? <button className="button secondary demo-exit" onClick={exitDemo}><LogOut size={16} />Exit demo</button> : <><span className="status-dot" />Your shared space</>}<span className="mini-avatar">{initials(user.displayName)}</span><button className="icon-button mobile-menu-button" onClick={() => open("menu")} aria-label="Open navigation"><Menu size={20} /></button></div></header>
       <div className="workspace">
         {error && <div className="alert error" role="alert">{error}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={16} /></button></div>}
         {notice && <div className="alert" role="status">{notice}<button onClick={() => setNotice("")} aria-label="Dismiss notice"><X size={16} /></button></div>}
