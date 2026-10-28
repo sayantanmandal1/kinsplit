@@ -240,7 +240,17 @@ See the environment examples in [backend](backend/.env.example), [web](web/.env.
 1. Use the approved KinSplit name, Sayonara Labs publisher and `com.sayonaralabs.kinsplit` identifier. Confirm naming rights and obtain your domain; approval here is not a trademark check.
 2. Follow [deployment and publishing instructions](DEPLOYMENT.md), including migrations, verified TLS, backup expiry, deletion-aware restores, monitoring and daily cleanup.
 3. Configure and test SMTP, sender-domain verification, delivery failures and recovery with your real provider.
-4. Re-run dependency audit and all checks. The currently resolved dependencies have no known npm audit advisories; this is a time-bound result, not a vulnerability guarantee.
+4. Re-run `npm run audit` and all checks. The registry currently flags Expo's
+   `deepmerge@4.3.1` with GHSA-gcqx-w48m-w2h4; no patched upstream release is
+   available. Installation applies a hash-guarded local mitigation that writes
+   own data properties instead of invoking prototype setters. Regression tests
+   cover prototype poisoning and Expo merge compatibility. The audit command
+   verifies all three patched artifacts before accepting only this exact
+   advisory and its dependency-chain findings; any other finding or missing
+   patch fails. Raw `npm audit` still reports the registry advisory because it
+   does not inspect patched code. Remove this temporary mitigation when a
+   compatible upstream fix is available; never use `npm audit fix --force` to
+   downgrade Expo or disable the audit.
 5. Review the public privacy/terms/deletion pages with the actual hosting and retention disclosures. Complete accurate Play Data safety and content-rating forms. Deletion erases identity and access, preserves shared amounts, and permanently archives creator-owned shared trips.
 6. Enable optional payments only after merchant approval and real test-mode checkout, cancellation, failure, capture, webhook/replay and refund/reconciliation checks.
 7. Publish the domain association, review the [store listing draft](mobile/store/listing.md), and capture final real-native screenshots. Original icons/splash and feature artwork are included.
