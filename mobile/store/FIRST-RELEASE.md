@@ -127,9 +127,9 @@ For promotional screenshot formats, use at least four actual captures:
 | Android XR | Only after XR testing; 8:5, minimum 1920 x 1200 |
 
 These are output pixel sizes, not proof of device class. Use separate virtual
-device profiles/window configurations and verify the actual layout. Current
-KinSplit configuration requests portrait orientation; validate landscape and
-windowed behavior before promising tablet/desktop optimization.
+device profiles/window configurations and verify the actual layout. KinSplit
+allows device rotation and desktop window resizing; validate landscape and
+windowed behavior on the final signed build before claiming optimization.
 
 The four-screenshot promotion recommendation is not a requirement to populate
 every device section. Do not claim desktop or XR compatibility without testing.

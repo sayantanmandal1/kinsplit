@@ -18,7 +18,7 @@ export default {
     version,
     icon: "./assets/icon.png",
     scheme: "kinsplit",
-    orientation: "portrait",
+    orientation: "default",
     userInterfaceStyle: "automatic",
     android: {
       package: "com.sayonaralabs.kinsplit",
