@@ -98,6 +98,13 @@ The files may be in nested `bundle/release` and `apk/release` folders.
 An AAB is not directly installable. Do not upload the debug APK from the separate
 verification workflow.
 
+The workflow checks that the private key can be unlocked before installing
+dependencies or compiling. If it reports "Cannot unlock the Android upload private
+key" (or an older build reports "Cannot recover key"), re-enter the four signing
+secrets from the same original keystore. Copy only each value, without its label,
+quotes or extra whitespace. The key password may differ from the keystore
+password. Do not generate a new key to fix a password-copying error.
+
 Each **new Play upload** needs a higher, unused version code. Use `2`, `3`, etc.
 for further manual releases, staying below `100000`. Do not upload different
 builds under the same code. Automated production releases reserve codes above

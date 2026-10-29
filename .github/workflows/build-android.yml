@@ -46,6 +46,7 @@ jobs:
           export KINSPLIT_RELEASE_KEYSTORE="$RUNNER_TEMP/kinsplit-upload.jks"
           echo "KINSPLIT_RELEASE_KEYSTORE=$KINSPLIT_RELEASE_KEYSTORE" >> "$GITHUB_ENV"
           node scripts/release-settings.mjs --build-only
+          node scripts/verify-android-signing.mjs
       - run: npm ci
       - run: npm run audit
       - run: npm run typecheck
