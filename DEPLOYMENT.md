@@ -306,15 +306,13 @@ version-code sequence, release URLs and explicit signing environment.
 
 ### Android verified links
 
-Publish `/.well-known/assetlinks.json` on your canonical website with package
-`com.sayonaralabs.kinsplit` and the **Play App Signing certificate's SHA-256**
-fingerprint (not the upload-key fingerprint). Use relation
-`delegate_permission/common.handle_all_urls`. Verify on an installed Play build
-with Android App Link diagnostics and a real private invitation.
-
-No certificate fingerprint is guessed or committed here. Until that association
-is present, browser invitations, the explicit custom-scheme “Open installed app”
-button and pasting invitations remain available.
+`web/public/.well-known/assetlinks.json` contains the Digital Asset Links
+statement shown by Play Console for `com.sayonaralabs.kinsplit`. After deploying,
+verify the HTTPS endpoint returns the JSON with an `application/json` content
+type, then verify an installed Play build with Android App Link diagnostics and
+a real private invitation. Update the statement if Play changes the signing key.
+Until verified, browser invitations, the explicit custom-scheme “Open installed
+app” button and pasting invitations remain available.
 
 ## Official references
 

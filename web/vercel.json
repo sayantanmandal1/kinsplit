@@ -7,7 +7,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/proxy?path=:path*" },
-    { "source": "/((?!api/|assets/|favicon.svg).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|\\.well-known/|favicon.svg).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sayonaralabs.kinsplit",
+      "sha256_cert_fingerprints": [
+        "38:12:67:68:97:D5:81:AD:55:84:B0:14:FD:93:3E:86:7B:41:89:47:69:3F:5E:E6:93:65:79:6C:90:29:FC:8D"
+      ]
+    }
+  }
+]
