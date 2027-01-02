@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const directory = new URL("../node_modules/deepmerge/", import.meta.url);
@@ -28,6 +28,11 @@ export function verifyDeepmergePatch(apply = false) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  // Partial installs (e.g. the API-only Vercel build) may omit deepmerge entirely; nothing to patch then.
+  if (!existsSync(new URL("package.json", directory))) {
+    console.log("deepmerge not installed; skipping prototype-assignment mitigation.");
+    process.exit(0);
+  }
   verifyDeepmergePatch(true);
   console.log("Applied guarded deepmerge 4.3.1 prototype-assignment mitigation.");
 }
